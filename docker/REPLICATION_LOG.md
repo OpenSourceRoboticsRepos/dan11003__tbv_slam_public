@@ -109,7 +109,8 @@ Outputs (PR/ROC curves, trajectory PDFs, loops_2d/3d PDFs) are in
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/RAL/2023/repos/dan11003__tbv_slam_public
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/dan11003__tbv_slam_public.git
+cd dan11003__tbv_slam_public
 docker build --progress=plain -f docker/Dockerfile.demo -t osrr/dan11003__tbv_slam_public:demo .
 export BAG_LOCATION=/data/ecervera/replication_scratch/dan11003__tbv_slam_public/data
 # bag (13 GB, no login):
