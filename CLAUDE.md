@@ -61,3 +61,10 @@ docker run --rm --name osrr_tbv -e ROS_DOMAIN_ID=237 -e ROS_MASTER_URI=http://lo
 ```
 CPU only; no GPU code in the repo. ~4 min odometry (~45 Hz) + ~2.5 min SLAM on this host.
 Note: par_oxford_tbv_8.csv labels the method "TBV SLAM-6" but loads tbv_model_8.txt (TBV SLAM-8).
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/dan11003__tbv_slam_public:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/dan11003__tbv_slam_public:demo osrr/dan11003__tbv_slam_public:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
