@@ -10,17 +10,17 @@ ros: ROS 1 Noetic
 upstream_docker: Dockerfile broken (Ceres tarball URL ceres-solver.org/ceres-solver-2.1.0.tar.gz returns 404; workspace built at run time, interactive/rviz)
 replication_files: CLAUDE.md, docker/Dockerfile.demo, docker/Dockerfile.demo.dockerignore, docker/run_demo.sh
 base_image: ros:noetic-perception
-gpu_required: no
+gpu_required: "no"
 data: downloaded authors' processed Oxford Radar RobotCar bag 2019-01-10-12-32-52 (13 GB, public Google Drive via gdown, no login)
 demo: CFEAR-3 radar odometry over the full Oxford 10-12-32 bag, then TBV SLAM-8 loop verification + pose-graph optimisation, KITTI/ATE evaluation vs paper table
 run_command: docker build --progress=plain -f docker/Dockerfile.demo -t osrr/dan11003__tbv_slam_public:demo . && docker run --rm --name osrr_tbv -e ROS_DOMAIN_ID=237 -e ROS_MASTER_URI=http://localhost:11537 -v $BAG_LOCATION:/BAG_LOCATION osrr/dan11003__tbv_slam_public:demo
 result: success
-result_detail: Oxford 10-12-32: TBV SLAM-8 ATE 4.08 m, drift 1.17%/0.35 deg/100m (paper 4.07 m, 1.17/0.35); CFEAR-3 ATE 7.29 m, 1.20/0.36 (paper identical); 833 loops, 91.8% correct (identical to authors' run)
+result_detail: "Oxford 10-12-32: TBV SLAM-8 ATE 4.08 m, drift 1.17%/0.35 deg/100m (paper 4.07 m, 1.17/0.35); CFEAR-3 ATE 7.29 m, 1.20/0.36 (paper identical); 833 loops, 91.8% correct (identical to authors' run)"
 fixes: Ceres 2.1.0 from GitHub tag tarball (ceres-solver.org 404); pinned py3.8 pip versions; matplotlib 3.5.3 (vis_loops.py uses fig.gca(projection='3d'), removed in 3.6); workspace built in image with catkin -j3; roslaunch shim to skip rviz (headless); roscore on port 11537
 image_size: 4.8 GB
 build_minutes: 10
 work_minutes: 65
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
